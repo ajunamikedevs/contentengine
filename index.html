@@ -1,162 +1,300 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Turn long-form video and podcast episodes into LinkedIn, X, newsletter and hook content. Founding Tier: $49/month.">
-  <title>A&amp;M Content Engine — Founding Tier</title>
-  <style>
-    :root {
-      --paper: #f3efe6;
-      --surface: #fffdf8;
-      --ink: #242d2b;
-      --muted: #59645f;
-      --accent: #9a422c;
-      --accent-dark: #71301f;
-      --line: #c9c4b8;
-      --soft: #e8e2d6;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 28px;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "Trebuchet MS", Arial, sans-serif;
-      line-height: 1.6;
-    }
-    h1, h2, h3, .price { font-family: Georgia, "Times New Roman", serif; }
-    a { color: var(--accent-dark); }
-    a:focus-visible, summary:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 2px;
-    }
-    main, .site-footer { width: min(100%, 1020px); margin-inline: auto; }
-    .hero { padding: clamp(42px, 8vw, 88px) 0 52px; border-bottom: 2px solid var(--ink); }
-    h1 { max-width: 760px; font-size: clamp(2.6rem, 7vw, 5.3rem); line-height: 1; letter-spacing: -.045em; margin: 0 0 22px; }
-    .hero p { max-width: 690px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.7; margin: 0; }
-    .section { margin: 28px 0; padding: clamp(22px, 4vw, 38px); background: var(--surface); border: 1px solid var(--line); }
-    h2 { font-size: clamp(1.65rem, 3vw, 2.15rem); line-height: 1.2; margin: 0 0 14px; }
-    h3 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 8px; }
-    .section-intro, .content-card p, .faq p { color: var(--muted); line-height: 1.65; }
-    .section-intro { max-width: 720px; margin: 0; }
-    .steps, .asset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 22px; }
-    .content-card { min-width: 0; padding: 20px 0; border-top: 1px solid var(--line); }
-    .content-card p { margin: 0; }
-    .faq-list { display: grid; gap: 0; }
-    details { border-top: 1px solid var(--line); padding: 16px 0; }
-    details:last-child { border-bottom: 1px solid var(--line); }
-    summary { cursor: pointer; font-weight: 700; line-height: 1.5; }
-    details p { margin: 10px 0 0; }
-    .pricing-wrap { display: flex; justify-content: center; padding: 10px 0 30px; }
-    .card { width: 100%; max-width: 560px; padding: clamp(24px, 5vw, 42px); background: var(--ink); color: var(--paper); border-top: 6px solid var(--accent); }
-    .card h3 { font-size: 1.8rem; margin: 0 0 8px; }
-    .description { color: #d3d5cf; font-size: 14px; line-height: 1.6; margin: 0 0 22px; }
-    .price-box { display: flex; align-items: baseline; gap: 8px; margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid #59615d; }
-    .price { font-size: 3rem; line-height: 1; }
-    .period { color: #d3d5cf; font-size: 15px; }
-    .features { margin: 0 0 30px; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; }
-    .features li { padding-left: 3px; color: #f0eee7; font-size: 14px; line-height: 1.55; }
-    .footer-note { margin: 14px 0 0; color: #d3d5cf; text-align: center; font-size: 12px; line-height: 1.6; }
-    #checkout { min-height: 48px; }
-    .site-footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 22px 0 10px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.8; }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 8px; }
-    .footer-links a { color: var(--muted); }
-    .footer-links a:hover, .footer-links a:focus-visible { color: var(--accent-dark); text-decoration-thickness: 2px; }
-    @media (max-width: 600px) {
-      body { padding: 16px; }
-      .hero { padding-top: 42px; padding-bottom: 34px; }
-      .steps, .asset-grid { grid-template-columns: 1fr; }
-      .section { margin: 20px 0; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn long-form video and podcast episodes into LinkedIn, X, newsletter and hook content. Founding Tier: $49/month.">
+<title>A&amp;M Content Engine: Founding Tier</title>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --cobalt:#1B34E0;
+  --cobalt-deep:#10208F;
+  --ink:#0B1230;
+  --paper:#F5F7FB;
+  --surface:#FFFFFF;
+  --line:#DCE1EE;
+  --text:#0B1230;
+  --muted:#4A5372;
+  --lime:#D6F35B;
+  --text-heading:clamp(2.25rem,4.4vw,3.75rem);
+  --text-body:1.125rem;
+  --text-sm:0.9375rem;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;font-size:var(--text-body);line-height:1.6;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:"Bricolage",sans-serif;letter-spacing:-0.035em;line-height:1}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px;border-radius:4px}
+.price-sec a:focus-visible,#faq summary:focus-visible{outline-color:var(--cobalt)}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+
+/* nav */
+header{position:absolute;inset:0 0 auto 0;z-index:10}
+nav{display:flex;align-items:center;gap:40px;height:84px}
+.brand{font-family:"Bricolage";font-weight:800;font-size:1.5rem;letter-spacing:-0.03em;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--lime)}
+nav a.link{color:#DCE2FF;text-decoration:none;font-size:var(--text-sm);font-weight:600;transition:color 160ms var(--ease)}
+nav a.link:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:"Inter";font-weight:600;font-size:var(--text-sm);text-decoration:none;border-radius:999px;padding:14px 24px;background:var(--lime);color:var(--ink);transition:transform 180ms var(--ease),background-color 180ms var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.big{font-size:var(--text-body);padding:18px 32px}
+.btn.dark{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{background:var(--cobalt);color:#fff;padding:168px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(ellipse at 50% 100%,var(--cobalt-deep),transparent 70%);pointer-events:none}
+.hero-inner{text-align:center;position:relative}
+h1{font-weight:800;font-size:clamp(3.25rem,8vw,8rem);line-height:0.92;letter-spacing:-0.05em;max-width:13ch;margin-inline:auto}
+h1 .swap{color:var(--lime)}
+h1 .wave{display:inline-flex;gap:5px;align-items:center;height:0.62em;vertical-align:0.04em;margin:0 0.12em;padding:0 0.2em;background:rgba(255,255,255,0.12);border-radius:999px}
+h1 .wave i{display:block;width:6px;border-radius:3px;background:var(--lime)}
+.hero p.sub{font-size:var(--text-body);color:#DCE2FF;max-width:44ch;margin:32px auto 36px}
+
+/* workbench */
+.bench{position:relative;margin-top:72px;background:var(--surface);color:var(--text);border-radius:24px 24px 0 0;box-shadow:0 -20px 60px rgba(5,12,60,0.35)}
+.bench-top{display:flex;align-items:center;gap:20px;padding:22px 32px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.file{display:flex;align-items:center;gap:14px;margin-right:auto}
+.file .ico{width:44px;height:44px;border-radius:12px;background:var(--paper);display:grid;place-items:center}
+.file b{display:block;font-size:var(--text-sm);font-weight:600}
+.file small{display:block;font-size:var(--text-sm);color:var(--muted)}
+.seg{display:inline-flex;background:var(--paper);border-radius:999px;padding:4px;gap:2px}
+.seg label{font-size:var(--text-sm);font-weight:600;color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.seg label.on{background:var(--ink);color:#fff}
+.posts{display:grid;grid-template-columns:repeat(3,1fr)}
+.post{padding:28px 32px 40px;border-right:1px solid var(--line)}
+.post:last-child{border-right:0}
+.post h3{font-family:"Inter";letter-spacing:0;font-weight:600;font-size:var(--text-sm);color:var(--muted);line-height:1.4;margin-bottom:14px}
+.post p{font-size:var(--text-sm);line-height:1.65}
+.post p+p{margin-top:10px}
+.bench-foot{display:flex;justify-content:space-between;padding:18px 32px;border-top:1px solid var(--line);font-size:var(--text-sm);color:var(--muted)}
+.bench-foot b{color:var(--cobalt);font-weight:600}
+.bench-foot a{text-decoration:none}
+
+/* tally */
+section{padding:128px 0}
+h2{font-weight:800;font-size:var(--text-heading);max-width:18ch}
+.lede{color:var(--muted);max-width:56ch;margin-top:20px}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:2px solid var(--ink)}
+.tally div{padding:28px 28px 0 0}
+.tally .n{font-family:"Bricolage";font-weight:800;font-size:var(--text-heading);letter-spacing:-0.04em;line-height:1;color:var(--cobalt)}
+.tally h3{font-family:"Inter";letter-spacing:0;font-weight:600;font-size:var(--text-body);line-height:1.4;margin:16px 0 6px}
+.tally p{color:var(--muted);font-size:var(--text-sm);max-width:26ch}
+
+/* steps */
+.steps-sec{background:var(--ink);color:#fff}
+.steps-sec .lede{color:#B6BEDA}
+.steps{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:0;margin-top:72px}
+.step{padding:0 40px 0 0;margin-right:40px;border-right:1px solid rgba(255,255,255,0.14)}
+.step:last-child{border:0;margin:0}
+.step .k{font-family:"Bricolage";font-weight:800;font-size:var(--text-heading);color:var(--lime);line-height:1}
+.step h3{font-family:"Inter";letter-spacing:0;font-weight:600;font-size:var(--text-body);margin:24px 0 8px;line-height:1.4}
+.step p{color:#B6BEDA;font-size:var(--text-sm)}
+.clock{margin-top:96px;display:flex;align-items:center;gap:32px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.14)}
+.clock .display{font-weight:800;font-size:clamp(3rem,7vw,6.5rem);letter-spacing:-0.05em;color:#fff;white-space:nowrap}
+.clock p{color:#B6BEDA;max-width:40ch}
+
+/* pricing */
+.price-sec{background:var(--lime)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+.price-sec .lede{color:#36410F}
+.amount{display:flex;align-items:baseline;gap:12px}
+.amount .display{font-weight:800;font-size:clamp(5rem,12vw,11rem);letter-spacing:-0.06em;line-height:0.85;color:var(--ink)}
+.amount span{font-weight:600;color:#36410F}
+.incl{list-style:none;margin:32px 0 36px;border-top:1px solid rgba(11,18,48,0.2)}
+.incl li{padding:14px 0;border-bottom:1px solid rgba(11,18,48,0.2);display:flex;gap:14px}
+.incl li::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='9' fill='%230B1230'/%3E%3Cpath d='M5 9.3l2.6 2.5L13 6.5' stroke='%23D6F35B' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+#checkout{min-height:48px}
+.fine{font-size:var(--text-sm);color:#36410F;margin-top:18px}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:80px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-weight:600;display:flex;justify-content:space-between;gap:24px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Bricolage";font-weight:600;font-size:1.5rem;line-height:1;color:var(--cobalt);transition:transform 180ms var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 24px;max-width:60ch}
+
+footer{background:var(--ink);color:#B6BEDA;padding:72px 0 48px;font-size:var(--text-sm)}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.14);flex-wrap:wrap}
+.foot-top .brand{font-size:clamp(2.5rem,6vw,5rem);line-height:0.95}
+.foot-links{display:flex;gap:28px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;color:#fff}
+.foot-bot{display:flex;justify-content:space-between;gap:24px;padding-top:28px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  nav a.link{display:none}
+  nav{gap:16px;height:72px}
+  .brand{font-size:1.25rem}
+  nav .btn{padding:11px 18px}
+  .hero{padding-top:128px}
+  .bench{margin-top:56px;border-radius:20px 20px 0 0}
+  .bench-top{padding:18px 20px}
+  .seg{width:100%;display:grid;grid-template-columns:1fr 1fr;border-radius:18px}
+  .seg label{text-align:center;padding:10px 8px}
+  h1 .wave{display:none}
+  .file .long{display:none}
+  .file .short{display:inline!important}
+  .foot-top .brand{font-size:2.25rem}
+  .posts{grid-template-columns:1fr}
+  .post{border-right:0;border-bottom:1px solid var(--line);padding:22px 20px 26px}
+  .post:nth-child(n+2){display:none}
+  .bench-foot{padding:16px 20px;flex-direction:column;gap:4px}
+  section{padding:88px 0}
+  .tally{grid-template-columns:1fr 1fr;row-gap:40px}
+  .steps{grid-template-columns:1fr;gap:40px}
+  .step{border-right:0;margin:0;padding:0 0 40px;border-bottom:1px solid rgba(255,255,255,0.14)}
+  .clock{flex-direction:column;align-items:flex-start;gap:12px;margin-top:56px}
+  .price-grid,.faq-grid{grid-template-columns:1fr;gap:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <main>
-    <section class="hero" aria-labelledby="page-title">
-      <h1 id="page-title">A&amp;M Content Engine</h1>
-      <p>For video and podcast creators: send an episode and get LinkedIn, X, newsletter and hook copy back in your inbox.</p>
-    </section>
 
-    <section class="section" aria-labelledby="how-it-works">
-      <h2 id="how-it-works">How it works</h2>
-      <p class="section-intro">Send a transcript or audio file. Your content is delivered to your inbox within 2 hours of submission.</p>
-      <div class="steps">
-        <article class="content-card"><h3>Send an episode</h3><p>Upload its transcript or audio file.</p></article>
-        <article class="content-card"><h3>We process it</h3><p>The episode is turned into LinkedIn, X, newsletter and hook content.</p></article>
-        <article class="content-card"><h3>Get your assets</h3><p>They arrive in your inbox within 2 hours of submission.</p></article>
-        <article class="content-card"><h3>Up to 4 episodes a month</h3><p>The Founding Tier includes up to 4 episodes per month.</p></article>
-      </div>
-    </section>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="./">A<span>&amp;</span>M Content Engine</a>
+    <a class="link" href="#what">What you get</a>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#pricing">Pricing</a>
+    <a class="link" href="#faq">FAQ</a>
+    <a class="btn" href="#pricing">Start for $49</a>
+  </nav>
+</header>
 
-    <section class="section" aria-labelledby="after-you-pay">
-      <h2 id="after-you-pay">How it works after you pay</h2>
-      <div class="steps">
-        <article class="content-card"><h3>Step 1</h3><p>After you pay, you receive a welcome email titled "You're in. Send your first episode". It contains your upload link.</p></article>
-        <article class="content-card"><h3>Step 2</h3><p>Open the upload form, enter your email address, and either paste the transcript or attach the audio file (MP3, M4A or WAV, under 25 MB). You can add "Brand voice notes" (who you talk to, words you never use).</p></article>
-        <article class="content-card"><h3>Step 3</h3><p>You get a confirmation straight away. Within 2 hours, 20 pieces of copy arrive in your inbox: 3 LinkedIn posts, a 7-post X thread, a newsletter edition and 9 hooks. The email also links to a Google Doc shared only with you.</p></article>
-        <article class="content-card"><h3>Step 4</h3><p>Your allowance is up to 4 episodes per billing period, and the count resets when your subscription renews.</p></article>
-      </div>
-      <p class="section-intro">See a <a href="sample.html">sample delivery (abridged)</a>.</p>
-    </section>
+<main>
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap hero-inner">
+    <h1>One episode <span class="wave" aria-hidden="true"><i style="height:30%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i></span> in. <span class="swap">Twenty posts out.</span></h1>
+    <p class="sub">For video and podcast creators. Send an episode and get LinkedIn posts, an X thread, a newsletter and hooks in your inbox within 2 hours.</p>
+    <a class="btn big" href="#pricing">Get started for $49/month
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-    <section class="section" aria-labelledby="what-you-get">
-      <h2 id="what-you-get">What you get</h2>
-      <p class="section-intro">20 pieces of copy from each submitted episode, shaped for the channel they’re going to.</p>
-      <div class="asset-grid">
-        <article class="content-card"><h3>LinkedIn</h3><p>Post copy built around the episode’s main ideas, ready to share with your LinkedIn audience.</p></article>
-        <article class="content-card"><h3>X</h3><p>Short-form copy adapted from the episode for sharing on X.</p></article>
-        <article class="content-card"><h3>Newsletter</h3><p>Newsletter copy based on the submitted episode.</p></article>
-        <article class="content-card"><h3>Hooks</h3><p>Opening lines drawn from the episode content.</p></article>
-      </div>
-    </section>
-
-    <section class="section faq" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Frequently asked questions</h2>
-      <div class="faq-list">
-        <details><summary>What files can I submit?</summary><p>Upload an episode transcript or an audio file.</p></details>
-        <details><summary>What happens after I submit 4 episodes in a month?</summary><p>The tier currently includes up to 4 episodes per month. Additional episodes are not included in that monthly allowance.</p></details>
-        <details><summary>How do I cancel?</summary><p>To cancel, use the cancel link in your welcome email (it includes your personal cancel code), or reply to that email with 'Cancel'. Cancelling stops the next renewal. You keep access until the end of the period you have paid for, and you will not be charged again.</p></details>
-        <details><summary>How do refunds work?</summary><p>The plan includes a 14-day satisfaction guarantee. To request a refund, email <a href="mailto:ajuna.n.michael@gmail.com">ajuna.n.michael@gmail.com</a>.</p></details>
-        <details><summary>Who processes payments?</summary><p>AgentaOS processes payments as our Merchant of Record.</p></details>
-      </div>
-    </section>
-
-    <section aria-labelledby="pricing-heading">
-      <h2 id="pricing-heading" style="text-align:center; margin: 30px 0 18px;">Founding Tier pricing</h2>
-      <div class="pricing-wrap">
-        <div class="card">
-          <h3>Monthly subscription</h3>
-          <p class="description">Automated content repurposing for video and podcast creators.</p>
-          <div class="price-box"><span class="price">$49</span><span class="period">/ month</span></div>
-          <ul class="features">
-            <li>Automated ingestion of up to 4 episodes / month</li>
-            <li>20 standardized digital assets: LinkedIn, X, newsletter and hooks</li>
-            <li>Automated processing and inbox delivery within 2 hours of submission</li>
-            <li>Cancel anytime · 14-day satisfaction guarantee</li>
-          </ul>
-          <div id="checkout"></div>
-          <script src="https://app.agentaos.ai/v1/agentaos.js"></script>
-          <script>
-            AgentaOS.checkout.open({ link: 'https://app.agentaos.ai/pay/CBSPDFWQ1uRnyCPpmZjpYw', target: '#checkout' });
-          </script>
-          <p class="footer-note">Payments are processed securely by AgentaOS, our Merchant of Record.</p>
-          <div style="margin-top: 18px; display: flex; justify-content: center;">
-            <a href="https://agentaos.ai/?ref=badge&amp;m=484adb1f616f6763" data-agentaos-badge="484adb1f616f6763" title="Secure checkout by AgentaOS" style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #d7dce5;border-radius:8px;background:#fff;color:#0a2540;font:600 13px/1 system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="#4f46e5"/><path d="M4.5 8.5l2.2 2.2L11.5 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Secure checkout by AgentaOS</span></a>
-          </div>
+    <div class="bench" aria-label="Example of the copy delivered for one episode">
+      <div class="bench-top">
+        <div class="file">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 9v4M8 6v10M12 3v16M16 7v8M20 10v2" stroke="#1B34E0" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          <div style="text-align:left"><b><span class="long">episode-42-pricing-your-first-offer.mp3</span><span class="short" style="display:none">episode-42.mp3</span></b><small>48 min audio, brand voice notes added</small></div>
+        </div>
+        <div class="seg" aria-hidden="true">
+          <label class="on">LinkedIn (3)</label><label>X thread (7)</label><label>Newsletter (1)</label><label>Hooks (9)</label>
         </div>
       </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <p>A&amp;M Content Engine is the product name. The service is operated by Michael Ajuna, trading as A&amp;M.</p>
-    <p><strong>A&amp;M Content Engine</strong> · Support: <a href="mailto:ajuna.n.michael@gmail.com">ajuna.n.michael@gmail.com</a></p>
-    <nav class="footer-links" aria-label="Legal and support links">
-      <a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refund Policy</a><a href="contact.html">Contact</a>
-    </nav>
-  </footer>
+      <div class="posts" style="text-align:left">
+        <div class="post">
+          <h3>Post 1 of 3, story angle</h3>
+          <p>I undercharged my first ten clients. Not because I lacked skill, but because I priced my time instead of their result.</p>
+          <p>Here is the one question that changed how I quote every project...</p>
+        </div>
+        <div class="post">
+          <h3>Post 2 of 3, framework</h3>
+          <p>A simple test before you send any proposal:</p>
+          <p>1. What does this problem cost them each month?<br>2. What does solving it unlock?<br>3. Is your price a small slice of that?</p>
+        </div>
+        <div class="post">
+          <h3>Post 3 of 3, contrarian take</h3>
+          <p>"Start low and raise later" is advice that keeps people stuck.</p>
+          <p>Your first price becomes your reputation. In episode 42 we talked about why anchoring high is kinder to you and your client.</p>
+        </div>
+      </div>
+      <div class="bench-foot"><span>Example copy. Delivered to your inbox and a Google Doc shared only with you.</span><a href="sample.html"><b>See a sample delivery</b></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <h2>Twenty pieces of copy from every episode</h2>
+    <p class="lede">You already did the hard part by recording. We turn it into a week of posting across the channels your audience reads.</p>
+    <div class="tally">
+      <div><div class="n">3</div><h3>LinkedIn posts</h3><p>Story, framework and opinion angles pulled from your best moments.</p></div>
+      <div><div class="n">7</div><h3>Post X thread</h3><p>One thread that walks through the episode's core idea.</p></div>
+      <div><div class="n">1</div><h3>Newsletter edition</h3><p>A full edition ready to paste into your email tool.</p></div>
+      <div><div class="n">9</div><h3>Hooks</h3><p>Opening lines for short clips, reels and future posts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps-sec" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede">No new software to learn. Subscribe, upload your episode, and your copy is on its way.</p>
+    <div class="steps">
+      <div class="step"><div class="k">1</div><h3>Subscribe and get your link</h3><p>After you pay, a welcome email titled "You're in. Send your first episode" arrives with your upload link.</p></div>
+      <div class="step"><div class="k">2</div><h3>Send your episode</h3><p>Paste the transcript or attach the audio (MP3, M4A or WAV, under 25 MB). Add optional brand voice notes: who you talk to and words you never use.</p></div>
+      <div class="step"><div class="k">3</div><h3>Get your copy</h3><p>You get a confirmation straight away, then all 20 pieces in your inbox with a link to a Google Doc shared only with you.</p></div>
+    </div>
+    <div class="clock">
+      <div class="display">Under 2 hours</div>
+      <p>From submission to finished copy in your inbox. Up to 4 episodes per billing period, and the count resets when your subscription renews.</p>
+    </div>
+  </div>
+</section>
+
+<section class="price-sec" id="pricing">
+  <div class="wrap price-grid">
+    <div>
+      <h2>Founding tier pricing</h2>
+      <p class="lede">One monthly plan for creators publishing up to one episode a week.</p>
+      <div class="amount" style="margin-top:48px"><div class="display">$49</div><span>per month</span></div>
+    </div>
+    <div>
+      <ul class="incl">
+        <li>Up to 4 episodes per billing period</li>
+        <li>20 pieces of copy per episode: LinkedIn, X, newsletter and hooks</li>
+        <li>Delivered to your inbox within 2 hours of submission</li>
+        <li>Optional brand voice notes on every episode</li>
+        <li>Cancel any time, with a 14-day satisfaction guarantee</li>
+      </ul>
+      <div id="checkout"></div>
+      <script src="https://app.agentaos.ai/v1/agentaos.js"></script>
+      <script>
+        AgentaOS.checkout.open({ link: 'https://app.agentaos.ai/pay/CBSPDFWQ1uRnyCPpmZjpYw', target: '#checkout' });
+      </script>
+      <p class="fine">Payments are processed securely by AgentaOS, our Merchant of Record.</p>
+      <div style="margin-top:18px">
+        <a href="https://agentaos.ai/?ref=badge&amp;m=484adb1f616f6763" data-agentaos-badge="484adb1f616f6763" title="Secure checkout by AgentaOS" style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #d7dce5;border-radius:8px;background:#fff;color:#0a2540;font:600 13px/1 system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="#4f46e5"/><path d="M4.5 8.5l2.2 2.2L11.5 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Secure checkout by AgentaOS</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq-grid">
+    <h2>Questions, answered</h2>
+    <div>
+      <details open><summary>What files can I send?</summary><p>An episode transcript, or an audio file in MP3, M4A or WAV format under 25 MB.</p></details>
+      <details><summary>Where does my copy arrive?</summary><p>In your inbox within 2 hours of submission, with a link to a Google Doc shared only with you.</p></details>
+      <details><summary>What happens after I submit 4 episodes?</summary><p>The plan includes up to 4 episodes per billing period. Additional episodes are not included, and the count resets when your subscription renews.</p></details>
+      <details><summary>How do I cancel?</summary><p>Use the cancel link in your welcome email (it includes your personal cancel code), or reply to that email with "Cancel". Cancelling stops the next renewal. You keep access until the end of the period you have paid for, and you will not be charged again.</p></details>
+      <details><summary>How do refunds work?</summary><p>The plan includes a 14-day satisfaction guarantee. To request a refund, email <a href="mailto:ajuna.n.michael@gmail.com">ajuna.n.michael@gmail.com</a>.</p></details>
+      <details><summary>Who processes payments?</summary><p>AgentaOS processes payments as our Merchant of Record.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="./">A<span style="color:var(--lime)">&amp;</span>M Content Engine</a>
+      <nav class="foot-links" aria-label="Legal and support links"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refunds.html">Refund policy</a><a href="contact.html">Contact</a></nav>
+    </div>
+    <div class="foot-bot">
+      <span>A&amp;M Content Engine is operated by Michael Ajuna, trading as A&amp;M. Support: <a href="mailto:ajuna.n.michael@gmail.com">ajuna.n.michael@gmail.com</a></span>
+      <span>Payments handled by AgentaOS as Merchant of Record.</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
